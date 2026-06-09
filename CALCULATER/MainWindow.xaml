@@ -1,0 +1,39 @@
+﻿<Window x:Class="CALCULATER.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:CALCULATER"
+        Title="Калькулятор (MVVM)" Height="500" Width="700">
+    <!-- DataContext не задаём в XAML, сделаем в коде -->
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Введите выражение:" FontWeight="Bold" Margin="0,0,0,5"/>
+        <TextBox Grid.Row="1" Text="{Binding Expression, UpdateSourceTrigger=PropertyChanged}" 
+                 FontSize="16" Margin="0,0,0,10"/>
+
+        <Button Grid.Row="2" Content="Вычислить" Command="{Binding CalculateCommand}" 
+                Width="120" Height="30" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,0,0,5">
+            <TextBlock Text="Результат: " FontWeight="Bold" VerticalAlignment="Center"/>
+            <TextBox Text="{Binding Result, Mode=OneWay}" IsReadOnly="True" 
+                     FontSize="16" MinWidth="200" Background="#F5F5F5"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="4" Text="{Binding ErrorMessage}" Foreground="Red" 
+                   FontWeight="Bold" Margin="0,0,0,5"/>
+
+        <GroupBox Grid.Row="5" Header="История вычислений">
+            <ListBox ItemsSource="{Binding History}" 
+                     DisplayMemberPath="DisplayText"
+                     FontSize="13"/>
+        </GroupBox>
+    </Grid>
+</Window>
